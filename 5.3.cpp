@@ -21,10 +21,12 @@ int main()
     while (t <= tk)
     {
         z = s(2 * t + 1) + 2 * s(pow(t, 2)) + sqrt(s(1));
+        
         cout << t << "  " << z << endl;
+        
         t += dt;
     }
-
+    cout << s(1.0);
     return 0;
 }
 
@@ -34,22 +36,21 @@ double s(const double x)
         return ((pow(cos(x), 2) + 1) / exp(x));
     else
     {
-        double S = 0;
         int k = 0;
         double a = 2 * x;
-        double P;
-
-        S = a;
+        double S = a;
+		double P;
 
         do
         {
             k++;
-            double R = (4 * pow(x, 2)) * ((2 * k - 1) / (2 * k + 1));
+            double R = (4 * pow(x, 2)) * (1. * (2 * k - 1)) / (1.* (2 * k + 1));
             a *= R;
             S += a;
         } while (k < 4);
 
         P = S / (sin(2 * x));
+		
 
         return P;
     }
